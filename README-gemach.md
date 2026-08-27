@@ -12,7 +12,30 @@ Basta abrir o arquivo **`gemach.html`** no navegador (duplo clique) ou publicá-
 qualquer hospedagem estática (GitHub Pages, Netlify, etc.). Não há instalação, servidor
 nem dependências — é um único arquivo HTML.
 
-No celular, use "Adicionar à tela de início" para abrir o app em tela cheia.
+## Como instalar no celular
+
+Para virar um ícone na tela do celular, o arquivo precisa estar **publicado em um endereço
+`https://`** (GitHub Pages, Netlify, Vercel, Google Drive não serve). Abra esse endereço no
+celular e:
+
+- **iPhone / iPad (Safari):** botão Compartilhar → **Adicionar à Tela de Início**.
+- **Android (Chrome):** menu ⋮ → **Instalar aplicativo** (ou "Adicionar à tela inicial").
+
+O app abre em tela cheia, sem a barra do navegador, com ícone e nome próprios — igual a um
+aplicativo instalado. Ele funciona offline depois de aberto uma vez, porque tudo está dentro
+do próprio arquivo.
+
+> Abrir o arquivo direto do celular (por WhatsApp, e-mail ou "Arquivos") funciona para usar,
+> mas **não** permite instalar como aplicativo — para isso é preciso o endereço `https://`.
+
+## Quem é gerente
+
+Toda conta nova criada na tela inicial entra como **usuária**. Para promover alguém:
+entre com uma conta de gerência → aba **Usuárias** → botão **Tornar gerente** na linha da
+pessoa. Ela passa a ver toda a área da gerência no próximo acesso e recebe um aviso no
+sistema. O mesmo botão desfaz a promoção, e ninguém consegue alterar o próprio perfil (para
+que nunca fique um gemach sem gerente). A primeira gerente é a conta de demonstração
+`gerente@gemach.com` — entre com ela e troque a senha em **Meu perfil**.
 
 ### Acessos de demonstração
 
