@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1F3A5F">
+<title>Gemach da Sinagoga — Empréstimo de Itens</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiR2VtYWNoIGRhIFNpbmFnb2dhIiwic2hvcnRfbmFtZSI6IkdlbWFjaCIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMUYzQTVGIiwidGhlbWVfY29sb3IiOiIjMUYzQTVGIiwibGFuZyI6InB0LUJSIn0=">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --primary:#1F3A5F; --primary-2:#2E5C8A; --accent:#C9A227; --accent-2:#E4BE45;
+  --bg:#F3F6FA; --card:#fff; --text:#16233A; --muted:#61748F; --border:#E1E8F0;
+  --ok:#1E8E5A; --ok-bg:#E4F5EC; --warn:#B4780C; --warn-bg:#FDF2DC;
+  --danger:#C0392B; --danger-bg:#FBE9E7; --info:#2E5C8A; --info-bg:#E7F0F9;
+  --radius:14px; --shadow:0 2px 10px rgba(31,58,95,.07); --shadow-lg:0 12px 40px rgba(31,58,95,.18);
+  --maxw:1080px;
+}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+a{color:var(--primary-2)}
+
+/* ---------- Topbar ---------- */
+.topbar{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 18px rgba(31,58,95,.28)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px;cursor:pointer;background:none;border:none;color:#fff}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:18px;flex:none}
+.brand small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:.2px}
+.spacer{flex:1}
+.iconbtn{position:relative;background:rgba(255,255,255,.16);border:none;color:#fff;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px;cursor:pointer;transition:background .18s}
+.iconbtn:hover{background:rgba(255,255,255,.3)}
+.dot{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--accent);color:#22283a;font-size:11px;font-weight:800;display:grid;place-items:center}
+.whoami{font-size:12.5px;text-align:right;line-height:1.25;opacity:.95;max-width:180px;overflow:hidden}
+.whoami b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+/* ---------- Nav ---------- */
+.nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:var(--topbar-h,62px);z-index:40}
+.nav-in{max-width:var(--maxw);margin:0 auto;display:flex;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav button{background:none;border:none;padding:13px 12px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.nav button:hover{color:var(--primary)}
+.nav button.on{color:var(--primary);border-bottom-color:var(--accent)}
+.nav .pill{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;vertical-align:1px}
+
+/* ---------- Layout ---------- */
+.main{max-width:var(--maxw);margin:0 auto;padding:18px 16px 80px}
+.page-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.page-head h2{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.page-head p{font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:16px}
+.section-title{font-size:15px;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px}
+.g-auto{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.g-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty .ic{font-size:40px;display:block;margin-bottom:10px;opacity:.55}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;background:var(--primary);color:#fff;padding:10px 16px;border-radius:11px;font-size:14.5px;font-weight:650;cursor:pointer;transition:filter .15s,background .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.btn.ghost{background:#fff;color:var(--primary);border-color:var(--border)}
+.btn.ghost:hover{background:#F7FAFD}
+.btn.gold{background:var(--accent);color:#2A2410}
+.btn.ok{background:var(--ok)}
+.btn.danger{background:var(--danger)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn.block{width:100%}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap}
+
+/* ---------- Forms ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px;color:var(--text)}
+.field .hint{font-size:12px;color:var(--muted);font-weight:500;margin-top:5px}
+.req{color:var(--danger)}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],input[type=tel],select,textarea{
+  width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:11px;background:#FAFCFE;outline:none;transition:border-color .15s,background .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary-2);background:#fff}
+textarea{min-height:88px;resize:vertical}
+.form-grid{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--primary-2);flex:none;margin-top:2px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input[type=text]{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:150px}
+
+/* ---------- Badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-danger{background:var(--danger-bg);color:var(--danger)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.b-gray{background:#EEF2F7;color:var(--muted)}
+
+/* ---------- Item cards ---------- */
+.item-card{overflow:hidden;display:flex;flex-direction:column}
+.item-img{aspect-ratio:4/3;background:#EAF0F7 center/cover no-repeat;display:grid;place-items:center;font-size:38px;color:#9DB2CA}
+.item-img.sem-foto{aspect-ratio:auto;height:84px;font-size:26px}
+.item-body{padding:12px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.item-body h4{font-size:15px;font-weight:700;line-height:1.3}
+.item-body .cat{font-size:12px;color:var(--muted);font-weight:600}
+.item-body .desc{font-size:13px;color:var(--muted);flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- Stats ---------- */
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.stat .n{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.stat.a{border-left:4px solid var(--accent)}
+.stat.b{border-left:4px solid var(--ok)}
+.stat.c{border-left:4px solid var(--warn)}
+.stat.d{border-left:4px solid var(--danger)}
+
+/* ---------- Lists ---------- */
+.list{display:flex;flex-direction:column;gap:11px}
+.li{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.li-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.li-head h4{font-size:15.5px;font-weight:700}
+.li-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.li-meta b{color:var(--text);font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{background:#EEF3F9;border:1px solid var(--border);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chip img{width:22px;height:22px;border-radius:5px;object-fit:cover}
+
+/* ---------- Table ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#F7FAFD;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:750;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FAFCFE}
+
+/* ---------- Modal / toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,28,48,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:200}
+.modal{background:var(--card);border-radius:18px;box-shadow:var(--shadow-lg);width:100%;max-width:480px;max-height:88vh;overflow:auto}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--card)}
+.modal-head h3{font-size:17px;font-weight:750}
+.modal-body{padding:18px}
+.modal-foot{padding:14px 18px;border-top:1px solid var(--border);display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.x{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:420px}
+.toast{background:#16233A;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);animation:pop .25s ease}
+.toast.ok{background:var(--ok)} .toast.err{background:var(--danger)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- Auth ---------- */
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(160deg,var(--primary),#0F1F35 70%)}
+.auth-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow-lg);width:100%;max-width:420px;padding:26px 24px}
+.auth-logo{text-align:center;margin-bottom:20px}
+.auth-logo .em{font-size:38px}
+.auth-logo h1{font-size:20px;font-weight:800;margin-top:6px;letter-spacing:-.3px}
+.auth-logo p{font-size:13.5px;color:var(--muted)}
+.tabs{display:flex;background:#EEF3F9;border-radius:12px;padding:4px;margin-bottom:20px}
+.tabs button{flex:1;background:none;border:none;padding:9px;border-radius:9px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--primary);box-shadow:var(--shadow)}
+.demo-box{margin-top:18px;padding:12px;border:1px dashed var(--border);border-radius:12px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
+.demo-box b{color:var(--text)}
+
+/* ---------- Notifications ---------- */
+.notif{display:flex;gap:11px;padding:13px;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.notif.un{border-left:4px solid var(--accent);background:#FFFDF6}
+.notif .ic{font-size:19px}
+.notif h5{font-size:14px;font-weight:700}
+.notif p{font-size:13px;color:var(--muted)}
+.notif time{font-size:11.5px;color:var(--muted);display:block;margin-top:4px}
+
+/* ---------- Misc ---------- */
+.bar{height:9px;border-radius:6px;background:#EEF3F9;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--accent))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{font-weight:600}
+.thumb-pick{display:flex;gap:12px;align-items:center}
+.thumb-pick .prev{width:74px;height:74px;border-radius:12px;background:#EAF0F7 center/cover no-repeat;display:grid;place-items:center;font-size:24px;color:#9DB2CA;flex:none;border:1px solid var(--border)}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:340px;overflow:auto;padding:2px}
+.pick{border:1.5px solid var(--border);border-radius:12px;padding:9px;display:flex;gap:9px;align-items:center;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.pick.on{border-color:var(--primary-2);background:#F2F8FF}
+.pick.off{opacity:.5;cursor:not-allowed}
+.pick .t{width:38px;height:38px;border-radius:9px;background:#EAF0F7 center/cover no-repeat;display:grid;place-items:center;font-size:17px;color:#9DB2CA;flex:none}
+.pick .n{font-size:13px;font-weight:650;line-height:1.25}
+.pick .s{font-size:11.5px;color:var(--muted)}
+@media(max-width:640px){
+  .topbar-in{padding:10px 12px}
+  .whoami{display:none}
+  .main{padding:14px 12px 76px}
+  .page-head h2{font-size:19px}
+}
+@media print{.topbar,.nav,.btn,.toolbar{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<script>
+/* =====================================================================
+   Gemach da Sinagoga — sistema de empréstimo de itens
+   Aplicativo de arquivo único, sem build. Os dados ficam no navegador
+   (localStorage) do dispositivo. Idioma: português (Brasil).
+   ===================================================================== */
+
+const DB_KEY = 'gemach_db_v1';
+const CATEGORIAS = ['Louças e talheres','Toalhas e tecidos','Decoração','Cozinha','Móveis','Som e iluminação','Brit Milá','Infantil','Outros'];
+const ESTADOS_DEV = ['bom','precisa_limpeza','danificado'];
+
+/* ---------- utilidades ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const uid = p => (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hoje = () => new Date().toISOString().slice(0, 10);
+const addDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const diasEntre = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+const fmtData = iso => iso ? iso.slice(0, 10).split('-').reverse().join('/') : '—';
+const fmtDataHora = ts => { if (!ts) return '—'; const d = new Date(ts); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+const fmtMoeda = v => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const nlbr = s => esc(s).replace(/\n/g, '<br>');
+
+function toast(msg, tipo) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (tipo ? ' ' + tipo : '');
+  t.textContent = msg;
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+/* ---------- senha (hash SHA-256 com sal; segurança local, sem servidor) ---------- */
+async function hashSenha(senha, sal) {
+  const texto = sal + '::' + senha;
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 5381; // reserva simples quando crypto.subtle não está disponível (http://)
+  for (let i = 0; i < texto.length; i++) h = ((h << 5) + h + texto.charCodeAt(i)) | 0;
+  return 'f' + (h >>> 0).toString(16);
+}
+
+/* ---------- banco de dados local ---------- */
+const DB_PADRAO = () => ({
+  versao: 1,
+  config: { taxaAluguel: 300, nomeGemach: 'Gemach da Sinagoga', contatoEmail: 'gemach@sinagoga.org', contatoTelefone: '' },
+  usuarias: [], itens: [], solicitacoes: [], cobrancas: [], notificacoes: [],
+  sessao: null
+});
+let DB = DB_PADRAO();
+
+function carregarDB() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      DB = Object.assign(DB_PADRAO(), d);
+      DB.config = Object.assign(DB_PADRAO().config, d.config || {});
+    }
+  } catch (e) { console.warn('Falha ao ler os dados locais', e); }
+}
+function salvarDB() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
+  catch (e) { toast('Armazenamento cheio. Remova fotos antigas dos itens.', 'err'); }
+}
+
+/* ---------- dados iniciais ---------- */
+async function semear() {
+  if (DB.usuarias.length) return;
+  const sal = uid('sal');
+  DB.usuarias.push({
+    id: uid('u'), nome: 'Gerente do Gemach', email: 'gerente@gemach.com',
+    telefone: '', papel: 'gerente', sal, senhaHash: await hashSenha('gemach123', sal), criadoEm: Date.now()
+  });
+  const sal2 = uid('sal');
+  DB.usuarias.push({
+    id: uid('u'), nome: 'Sara Levi', email: 'sara@exemplo.com',
+    telefone: '(11) 99999-0000', papel: 'usuaria', sal: sal2, senhaHash: await hashSenha('123456', sal2), criadoEm: Date.now()
+  });
+  const base = [
+    ['Jogo de 50 pratos brancos', 'Louças e talheres', 'Porcelana branca, 50 pratos rasos e 50 de sobremesa.'],
+    ['Talheres para 50 pessoas', 'Louças e talheres', 'Conjunto completo de aço inox em maleta.'],
+    ['Toalhas de mesa brancas (10)', 'Toalhas e tecidos', 'Toalhas retangulares 3m, tecido lavável.'],
+    ['Samovar 30 litros', 'Cozinha', 'Samovar elétrico para água quente. Usar em tomada 220V.'],
+    ['Almofada de Brit Milá', 'Brit Milá', 'Almofada bordada com capa protetora.'],
+    ['Caixa de som com microfone', 'Som e iluminação', 'Caixa amplificada com dois microfones sem fio.'],
+    ['Arranjos de flores artificiais (12)', 'Decoração', 'Arranjos brancos e dourados para mesas.'],
+    ['Cadeira infantil alta', 'Infantil', 'Cadeirão de alimentação com cinto de segurança.']
+  ];
+  base.forEach(([nome, categoria, descricao]) => DB.itens.push({
+    id: uid('it'), nome, categoria, descricao, imagem: '', status: 'disponivel', criadoEm: Date.now()
+  }));
+  salvarDB();
+}
+
+/* ---------- acesso rápido ---------- */
+const usuariaAtual = () => DB.usuarias.find(u => u.id === DB.sessao) || null;
+const ehGerente = () => { const u = usuariaAtual(); return !!u && u.papel === 'gerente'; };
+const acharUsuaria = id => DB.usuarias.find(u => u.id === id);
+const acharItem = id => DB.itens.find(i => i.id === id);
+const acharSolic = id => DB.solicitacoes.find(s => s.id === id);
+const nomeUsuaria = id => (acharUsuaria(id) || {}).nome || 'Usuária removida';
+
+function notificar(usuariaId, titulo, mensagem, tipo, chave) {
+  if (chave && DB.notificacoes.some(n => n.chave === chave)) return;
+  DB.notificacoes.unshift({ id: uid('n'), usuariaId, titulo, mensagem, tipo: tipo || 'info', chave: chave || '', lida: false, criadoEm: Date.now() });
+}
+const minhasNotificacoes = () => DB.notificacoes.filter(n => n.usuariaId === DB.sessao);
+const naoLidas = () => minhasNotificacoes().filter(n => !n.lida).length;
+
+/* ---------- regras de negócio ---------- */
+const STATUS_SOLIC = {
+  pendente: { rot: 'Aguardando aprovação', cls: 'b-warn', ic: '⏳' },
+  aprovado: { rot: 'Emprestado', cls: 'b-info', ic: '📦' },
+  rejeitado: { rot: 'Recusado', cls: 'b-danger', ic: '✖' },
+  devolvido: { rot: 'Devolvido', cls: 'b-ok', ic: '✔' },
+  cancelado: { rot: 'Cancelado', cls: 'b-gray', ic: '—' }
+};
+const ESTADO_ROT = { bom: 'Bom estado', precisa_limpeza: 'Precisa de limpeza', danificado: 'Danificado' };
+
+function itemDisponivel(id) { const i = acharItem(id); return !!i && i.status === 'disponivel'; }
+function recalcularStatusItens() {
+  const emprestados = new Set();
+  DB.solicitacoes.filter(s => s.status === 'aprovado').forEach(s => s.itens.forEach(id => emprestados.add(id)));
+  DB.itens.forEach(i => { if (i.status !== 'manutencao') i.status = emprestados.has(i.id) ? 'emprestado' : 'disponivel'; });
+}
+function estaAtrasada(s) { return s.status === 'aprovado' && s.dataDevolucaoPrevista < hoje(); }
+
+/* Gera lembretes de devolução (1–2 dias antes) e avisos de atraso. */
+function gerarLembretes() {
+  DB.solicitacoes.filter(s => s.status === 'aprovado').forEach(s => {
+    const faltam = diasEntre(hoje(), s.dataDevolucaoPrevista);
+    if (faltam >= 0 && faltam <= 2) {
+      notificar(s.usuariaId, 'Lembrete de devolução',
+        `A devolução dos itens do evento "${s.nomeEvento}" está prevista para ${fmtData(s.dataDevolucaoPrevista)}` +
+        (faltam === 0 ? ' — é hoje!' : ` — faltam ${faltam} dia(s).`),
+        'lembrete', 'lembrete:' + s.id + ':' + hoje());
+    } else if (faltam < 0) {
+      notificar(s.usuariaId, 'Devolução em atraso',
+        `Os itens do evento "${s.nomeEvento}" deveriam ter sido devolvidos em ${fmtData(s.dataDevolucaoPrevista)}.`,
+        'atraso', 'atraso:' + s.id + ':' + hoje());
+      DB.usuarias.filter(u => u.papel === 'gerente').forEach(g => notificar(g.id, 'Devolução em atraso',
+        `${nomeUsuaria(s.usuariaId)} — evento "${s.nomeEvento}", prevista para ${fmtData(s.dataDevolucaoPrevista)}.`,
+        'atraso', 'atraso-g:' + g.id + ':' + s.id + ':' + hoje()));
+    }
+  });
+}
+
+/* =====================================================================
+   Estado da interface e navegação
+   ===================================================================== */
+const S = { view: 'login', params: {}, authTab: 'login', busca: '', filtroCat: '', filtroStatus: '', filtroPag: 'todas', carrinho: [] };
+
+const NAV_GERENTE = [
+  ['painel', '📊 Painel'], ['itens', '📦 Itens'], ['solicitacoes', '📝 Solicitações'],
+  ['emprestimos', '🔄 Empréstimos'], ['cobrancas', '💰 Pagamentos'],
+  ['relatorios', '📈 Relatórios'], ['usuarias', '👥 Usuárias'], ['exportar', '⬇️ Exportar']
+];
+const NAV_USUARIA = [
+  ['inicio', '🏠 Início'], ['catalogo', '📦 Itens do gemach'], ['novo-pedido', '➕ Novo pedido'],
+  ['meus-pedidos', '📝 Meus pedidos'], ['meus-pagamentos', '💰 Meus pagamentos'], ['perfil', '👤 Meu perfil']
+];
+
+function ir(view, params) {
+  S.view = view; S.params = params || {};
+  S.busca = ''; S.filtroCat = ''; S.filtroStatus = '';
+  window.scrollTo(0, 0);
+  render();
+}
+function setS(patch) { Object.assign(S, patch); render(); }
+
+function render() {
+  recalcularStatusItens();
+  const app = $('#app');
+  const u = usuariaAtual();
+  if (!u) { app.innerHTML = viewAuth(); return; }
+  const nav = u.papel === 'gerente' ? NAV_GERENTE : NAV_USUARIA;
+  if (!nav.some(n => n[0] === S.view) && !['notificacoes', 'item-form', 'solicitacao', 'devolucao', 'config'].includes(S.view)) {
+    S.view = u.papel === 'gerente' ? 'painel' : 'inicio';
+  }
+  const pendentes = DB.solicitacoes.filter(s => s.status === 'pendente').length;
+  app.innerHTML = `
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="brand" onclick="ir('${u.papel === 'gerente' ? 'painel' : 'inicio'}')">
+        <span class="logo">🕯️</span>
+        <span>${esc(DB.config.nomeGemach)}<small>${u.papel === 'gerente' ? 'Área da gerência' : 'Área da usuária'}</small></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="whoami"><b>${esc(u.nome)}</b>${esc(u.email)}</div>
+      <button class="iconbtn" title="Notificações" onclick="ir('notificacoes')">🔔${naoLidas() ? `<span class="dot">${naoLidas()}</span>` : ''}</button>
+      ${u.papel === 'gerente' ? `<button class="iconbtn" title="Configurações" onclick="ir('config')">⚙️</button>` : ''}
+      <button class="iconbtn" title="Sair" onclick="sair()">⏻</button>
+    </div>
+  </header>
+  <nav class="nav"><div class="nav-in">
+    ${nav.map(([v, r]) => `<button class="${S.view === v ? 'on' : ''}" onclick="ir('${v}')">${r}${v === 'solicitacoes' && pendentes ? `<span class="pill">${pendentes}</span>` : ''}</button>`).join('')}
+  </div></nav>
+  <main class="main">${corpo()}</main>`;
+  ajustarNav();
+}
+
+/* Mantém a barra de navegação colada abaixo do cabeçalho em qualquer largura de tela. */
+function ajustarNav() {
+  const t = document.querySelector('.topbar');
+  if (t) document.documentElement.style.setProperty('--topbar-h', t.offsetHeight + 'px');
+}
+window.addEventListener('resize', ajustarNav);
+
+function corpo() {
+  switch (S.view) {
+    case 'painel': return viewPainel();
+    case 'itens': return viewItens();
+    case 'item-form': return viewItemForm();
+    case 'solicitacoes': return viewSolicitacoes();
+    case 'solicitacao': return viewSolicitacao();
+    case 'emprestimos': return viewEmprestimos();
+    case 'devolucao': return viewDevolucao();
+    case 'cobrancas': return viewCobrancas();
+    case 'relatorios': return viewRelatorios();
+    case 'usuarias': return viewUsuarias();
+    case 'exportar': return viewExportar();
+    case 'config': return viewConfig();
+    case 'inicio': return viewInicio();
+    case 'catalogo': return viewCatalogo();
+    case 'novo-pedido': return viewNovoPedido();
+    case 'meus-pedidos': return viewMeusPedidos();
+    case 'meus-pagamentos': return viewMeusPagamentos();
+    case 'perfil': return viewPerfil();
+    case 'notificacoes': return viewNotificacoes();
+    default: return vazio('Página não encontrada', '🔍');
+  }
+}
+
+const vazio = (txt, ic) => `<div class="card empty"><span class="ic">${ic || '📭'}</span>${esc(txt)}</div>`;
+const cabecalho = (titulo, sub, acoes) => `<div class="page-head"><div><h2>${esc(titulo)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div><span class="spacer"></span>${acoes || ''}</div>`;
+
+/* =====================================================================
+   Entrar / Cadastrar
+   ===================================================================== */
+function viewAuth() {
+  const login = S.authTab === 'login';
+  return `
+  <div class="auth-wrap"><div class="auth-card">
+    <div class="auth-logo">
+      <div class="em">🕯️</div>
+      <h1>${esc(DB.config.nomeGemach)}</h1>
+      <p>Empréstimo de itens para eventos da comunidade</p>
+    </div>
+    <div class="tabs">
+      <button class="${login ? 'on' : ''}" onclick="setS({authTab:'login'})">Entrar</button>
+      <button class="${!login ? 'on' : ''}" onclick="setS({authTab:'cadastro'})">Criar conta</button>
+    </div>
+    <form onsubmit="return ${login ? 'entrar(event)' : 'cadastrar(event)'}">
+      ${login ? '' : `
+      <div class="field"><label>Nome completo <span class="req">*</span></label>
+        <input name="nome" type="text" required placeholder="Como você quer ser chamada"></div>`}
+      <div class="field"><label>E-mail <span class="req">*</span></label>
+        <input name="email" type="email" required autocomplete="email" placeholder="voce@exemplo.com"></div>
+      ${login ? '' : `
+      <div class="field"><label>Telefone (opcional)</label>
+        <input name="telefone" type="tel" placeholder="(11) 99999-0000"></div>`}
+      <div class="field"><label>Senha <span class="req">*</span></label>
+        <input name="senha" type="password" required minlength="6" autocomplete="${login ? 'current-password' : 'new-password'}" placeholder="Mínimo de 6 caracteres"></div>
+      <button class="btn block" type="submit">${login ? 'Entrar' : 'Criar minha conta'}</button>
+    </form>
+    ${login ? `<div class="demo-box">
+      Acesso de demonstração<br>
+      Gerência: <b>gerente@gemach.com</b> · senha <b>gemach123</b><br>
+      Usuária: <b>sara@exemplo.com</b> · senha <b>123456</b>
+    </div>` : `<div class="demo-box">Ao criar a conta você entra como <b>usuária</b>. O acesso de gerência é concedido por uma gerente do gemach.</div>`}
+  </div></div>`;
+}
+
+async function entrar(ev) {
+  ev.preventDefault();
+  const f = ev.target;
+  const email = f.email.value.trim().toLowerCase();
+  const u = DB.usuarias.find(x => x.email === email);
+  if (!u) { toast('E-mail não cadastrado.', 'err'); return false; }
+  const hash = await hashSenha(f.senha.value, u.sal);
+  if (hash !== u.senhaHash) { toast('Senha incorreta.', 'err'); return false; }
+  DB.sessao = u.id;
+  gerarLembretes(); salvarDB();
+  S.view = u.papel === 'gerente' ? 'painel' : 'inicio';
+  render();
+  toast('Bem-vinda, ' + u.nome.split(' ')[0] + '!', 'ok');
+  return false;
+}
+
+async function cadastrar(ev) {
+  ev.preventDefault();
+  const f = ev.target;
+  const email = f.email.value.trim().toLowerCase();
+  if (DB.usuarias.some(x => x.email === email)) { toast('Já existe uma conta com este e-mail.', 'err'); return false; }
+  const sal = uid('sal');
+  const u = {
+    id: uid('u'), nome: f.nome.value.trim(), email, telefone: f.telefone.value.trim(),
+    papel: 'usuaria', sal, senhaHash: await hashSenha(f.senha.value, sal), criadoEm: Date.now()
+  };
+  DB.usuarias.push(u);
+  DB.sessao = u.id;
+  notificar(u.id, 'Conta criada', 'Sua conta foi criada. Já é possível solicitar itens do gemach.', 'info');
+  salvarDB();
+  S.view = 'inicio'; render();
+  toast('Conta criada com sucesso!', 'ok');
+  return false;
+}
+
+function sair() {
+  DB.sessao = null; salvarDB();
+  S.view = 'login'; S.authTab = 'login'; S.carrinho = [];
+  render();
+}
+
+/* =====================================================================
+   GERÊNCIA — Painel
+   ===================================================================== */
+function viewPainel() {
+  const pend = DB.solicitacoes.filter(s => s.status === 'pendente');
+  const ativos = DB.solicitacoes.filter(s => s.status === 'aprovado');
+  const atrasados = ativos.filter(estaAtrasada);
+  const aberto = DB.cobrancas.filter(c => c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+  const disp = DB.itens.filter(i => i.status === 'disponivel').length;
+  return `
+  ${cabecalho('Painel da gerência', 'Visão geral do gemach hoje, ' + fmtData(hoje()))}
+  <div class="grid g-stats">
+    <div class="stat c"><div class="n">${pend.length}</div><div class="l">Solicitações aguardando</div></div>
+    <div class="stat a"><div class="n">${ativos.length}</div><div class="l">Empréstimos em aberto</div></div>
+    <div class="stat d"><div class="n">${atrasados.length}</div><div class="l">Devoluções atrasadas</div></div>
+    <div class="stat b"><div class="n">${disp}/${DB.itens.length}</div><div class="l">Itens disponíveis</div></div>
+    <div class="stat d"><div class="n">${fmtMoeda(aberto)}</div><div class="l">Pagamentos em aberto</div></div>
+  </div>
+  <div class="section-title">⏳ Solicitações aguardando aprovação</div>
+  ${pend.length ? `<div class="list">${pend.slice(0, 5).map(cardSolicitacao).join('')}</div>
+    ${pend.length > 5 ? `<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="ir('solicitacoes')">Ver todas (${pend.length})</button></div>` : ''}`
+    : vazio('Nenhuma solicitação aguardando aprovação.', '✅')}
+  <div class="section-title">🔄 Empréstimos em aberto</div>
+  ${ativos.length ? `<div class="list">${ativos.slice(0, 5).map(cardSolicitacao).join('')}</div>` : vazio('Nenhum item emprestado no momento.', '📦')}`;
+}
+
+function cardSolicitacao(s) {
+  const st = STATUS_SOLIC[s.status];
+  const atras = estaAtrasada(s);
+  return `<div class="li">
+    <div class="li-head">
+      <div>
+        <h4>${esc(s.nomeEvento)}</h4>
+        <div class="small muted">${esc(nomeUsuaria(s.usuariaId))} · pedido em ${fmtDataHora(s.criadoEm)}</div>
+      </div>
+      <div class="row" style="gap:6px">
+        ${atras ? '<span class="badge b-danger">⚠ Atrasado</span>' : ''}
+        <span class="badge ${st.cls}">${st.ic} ${st.rot}</span>
+      </div>
+    </div>
+    <div class="li-meta">
+      <span>📍 <b>${esc(s.localEvento)}</b></span>
+      <span>📅 Retirada <b>${fmtData(s.dataEmprestimo)}</b></span>
+      <span>↩️ Devolução <b>${fmtData(s.dataDevolucaoPrevista)}</b></span>
+      <span>📦 <b>${s.itens.length}</b> item(ns)</span>
+    </div>
+    <div class="chips">${s.itens.map(id => { const it = acharItem(id); return `<span class="chip">${it && it.imagem ? `<img src="${it.imagem}" alt="">` : '📦'}${esc(it ? it.nome : 'Item removido')}</span>`; }).join('')}</div>
+    <div class="btn-row" style="margin-top:11px">
+      <button class="btn sm ghost" onclick="ir('solicitacao',{id:'${s.id}'})">Ver detalhes</button>
+      ${s.status === 'pendente' ? `<button class="btn sm ok" onclick="aprovar('${s.id}')">✔ Aprovar</button>
+        <button class="btn sm danger" onclick="abrirRejeicao('${s.id}')">✖ Recusar</button>` : ''}
+      ${s.status === 'aprovado' ? `<button class="btn sm gold" onclick="ir('devolucao',{id:'${s.id}'})">↩️ Registrar devolução</button>` : ''}
+    </div>
+  </div>`;
+}
+
+/* =====================================================================
+   GERÊNCIA — Itens
+   ===================================================================== */
+function itensFiltrados() {
+  const q = S.busca.trim().toLowerCase();
+  return DB.itens.filter(i =>
+    (!q || (i.nome + ' ' + i.descricao + ' ' + i.categoria).toLowerCase().includes(q)) &&
+    (!S.filtroCat || i.categoria === S.filtroCat) &&
+    (!S.filtroStatus || i.status === S.filtroStatus)
+  ).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+const barraFiltros = () => `
+  <div class="toolbar">
+    <input type="text" placeholder="🔎 Buscar por nome ou descrição…" value="${esc(S.busca)}" oninput="S.busca=this.value;atualizarLista()">
+    <select onchange="S.filtroCat=this.value;atualizarLista()">
+      <option value="">Todas as categorias</option>
+      ${CATEGORIAS.map(c => `<option ${S.filtroCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+    </select>
+    <select onchange="S.filtroStatus=this.value;atualizarLista()">
+      <option value="">Todos os status</option>
+      <option value="disponivel" ${S.filtroStatus === 'disponivel' ? 'selected' : ''}>Disponível</option>
+      <option value="emprestado" ${S.filtroStatus === 'emprestado' ? 'selected' : ''}>Emprestado</option>
+      <option value="manutencao" ${S.filtroStatus === 'manutencao' ? 'selected' : ''}>Em manutenção</option>
+    </select>
+  </div>`;
+
+function atualizarLista() {
+  const alvo = $('#lista-itens');
+  if (alvo) alvo.innerHTML = gradeItens(ehGerente());
+}
+const badgeItem = i => i.status === 'disponivel' ? '<span class="badge b-ok">● Disponível</span>'
+  : i.status === 'emprestado' ? '<span class="badge b-warn">● Emprestado</span>'
+    : '<span class="badge b-gray">● Manutenção</span>';
+
+function gradeItens(comAcoes) {
+  const lista = itensFiltrados();
+  if (!lista.length) return vazio('Nenhum item encontrado com esses filtros.', '🔍');
+  return `<div class="grid g-auto">${lista.map(i => `
+    <div class="card item-card">
+      <div class="item-img${i.imagem ? '' : ' sem-foto'}" ${i.imagem ? `style="background-image:url('${i.imagem}')"` : ''}>${i.imagem ? '' : '📦'}</div>
+      <div class="item-body">
+        <div class="row" style="justify-content:space-between"><span class="cat">${esc(i.categoria)}</span>${badgeItem(i)}</div>
+        <h4>${esc(i.nome)}</h4>
+        <div class="desc">${esc(i.descricao || 'Sem descrição.')}</div>
+        ${comAcoes ? `<div class="btn-row">
+          <button class="btn sm ghost" onclick="ir('item-form',{id:'${i.id}'})">✏️ Editar</button>
+          <button class="btn sm ghost" onclick="excluirItem('${i.id}')">🗑️ Excluir</button>
+        </div>` : ''}
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function viewItens() {
+  return `${cabecalho('Itens do gemach', DB.itens.length + ' item(ns) cadastrado(s)',
+    `<button class="btn" onclick="ir('item-form',{})">➕ Novo item</button>`)}
+    ${barraFiltros()}<div id="lista-itens">${gradeItens(true)}</div>`;
+}
+
+function viewItemForm() {
+  const i = S.params.id ? acharItem(S.params.id) : null;
+  return `${cabecalho(i ? 'Editar item' : 'Novo item', i ? esc(i.nome) : 'Cadastre um item para empréstimo',
+    `<button class="btn ghost" onclick="ir('itens')">← Voltar</button>`)}
+  <div class="card card-pad" style="max-width:640px">
+    <form onsubmit="return salvarItem(event,'${i ? i.id : ''}')">
+      <div class="field"><label>Nome do item <span class="req">*</span></label>
+        <input name="nome" type="text" required value="${i ? esc(i.nome) : ''}" placeholder="Ex.: Jogo de 50 pratos brancos"></div>
+      <div class="form-grid">
+        <div class="field"><label>Categoria <span class="req">*</span></label>
+          <select name="categoria" required>${CATEGORIAS.map(c => `<option ${i && i.categoria === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+        <div class="field"><label>Status</label>
+          <select name="status">
+            <option value="disponivel" ${i && i.status === 'disponivel' ? 'selected' : ''}>Disponível</option>
+            <option value="manutencao" ${i && i.status === 'manutencao' ? 'selected' : ''}>Em manutenção</option>
+          </select>
+          <div class="hint">Itens emprestados voltam a ficar disponíveis quando a devolução é registrada.</div></div>
+      </div>
+      <div class="field"><label>Descrição</label>
+        <textarea name="descricao" placeholder="Quantidade, cor, cuidados de uso…">${i ? esc(i.descricao) : ''}</textarea></div>
+      <div class="field"><label>Foto do item</label>
+        <div class="thumb-pick">
+          <div class="prev" id="prev-img" ${i && i.imagem ? `style="background-image:url('${i.imagem}')"` : ''}>${i && i.imagem ? '' : '📷'}</div>
+          <div>
+            <input type="file" accept="image/*" onchange="lerImagem(this)">
+            <div class="hint">A foto é reduzida automaticamente para ocupar pouco espaço.</div>
+            <button type="button" class="btn sm ghost" style="margin-top:8px" onclick="limparImagem()">Remover foto</button>
+          </div>
+        </div>
+        <input type="hidden" name="imagem" id="campo-imagem" value="${i ? esc(i.imagem) : ''}">
+      </div>
+      <div class="btn-row"><button class="btn" type="submit">💾 Salvar item</button>
+        <button class="btn ghost" type="button" onclick="ir('itens')">Cancelar</button></div>
+    </form>
+  </div>`;
+}
+
+function lerImagem(input) {
+  const arq = input.files && input.files[0];
+  if (!arq) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 700;
+      const esc_ = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * esc_); c.height = Math.round(img.height * esc_);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const dados = c.toDataURL('image/jpeg', 0.65);
+      $('#campo-imagem').value = dados;
+      const p = $('#prev-img'); p.style.backgroundImage = `url('${dados}')`; p.textContent = '';
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(arq);
+}
+function limparImagem() {
+  $('#campo-imagem').value = '';
+  const p = $('#prev-img'); p.style.backgroundImage = ''; p.textContent = '📷';
+}
+
+function salvarItem(ev, id) {
+  ev.preventDefault();
+  const f = ev.target;
+  const dados = {
+    nome: f.nome.value.trim(), categoria: f.categoria.value,
+    descricao: f.descricao.value.trim(), imagem: f.imagem.value, status: f.status.value
+  };
+  const atual = id ? acharItem(id) : null;
+  if (atual) {
+    if (atual.status === 'emprestado' && dados.status === 'disponivel') dados.status = 'emprestado';
+    Object.assign(atual, dados);
+    toast('Item atualizado.', 'ok');
+  } else {
+    DB.itens.push(Object.assign({ id: uid('it'), criadoEm: Date.now() }, dados));
+    toast('Item cadastrado.', 'ok');
+  }
+  salvarDB(); ir('itens');
+  return false;
+}
+
+function excluirItem(id) {
+  const i = acharItem(id);
+  if (!i) return;
+  if (i.status === 'emprestado') { toast('Não é possível excluir um item emprestado.', 'err'); return; }
+  const usos = DB.solicitacoes.filter(s => s.itens.includes(id)).length;
+  confirmar('Excluir item', `Excluir <b>${esc(i.nome)}</b> do catálogo?` +
+    (usos ? `<br><span class="small muted">O item aparece em ${usos} pedido(s) do histórico; esses registros mantêm o nome do item.</span>` : ''), () => {
+      DB.itens = DB.itens.filter(x => x.id !== id);
+      salvarDB(); render(); toast('Item excluído.', 'ok');
+    });
+}
+
+/* =====================================================================
+   GERÊNCIA — Solicitações
+   ===================================================================== */
+function viewSolicitacoes() {
+  const f = S.filtroStatus || 'pendente';
+  const lista = DB.solicitacoes.filter(s => f === 'todas' ? true : s.status === f)
+    .sort((a, b) => b.criadoEm - a.criadoEm);
+  const cont = st => DB.solicitacoes.filter(s => s.status === st).length;
+  return `${cabecalho('Solicitações de empréstimo', 'Aprove, recuse e acompanhe os pedidos das usuárias')}
+  <div class="toolbar">
+    <select onchange="S.filtroStatus=this.value;render()">
+      <option value="pendente" ${f === 'pendente' ? 'selected' : ''}>Aguardando aprovação (${cont('pendente')})</option>
+      <option value="aprovado" ${f === 'aprovado' ? 'selected' : ''}>Emprestados (${cont('aprovado')})</option>
+      <option value="devolvido" ${f === 'devolvido' ? 'selected' : ''}>Devolvidos (${cont('devolvido')})</option>
+      <option value="rejeitado" ${f === 'rejeitado' ? 'selected' : ''}>Recusados (${cont('rejeitado')})</option>
+      <option value="todas" ${f === 'todas' ? 'selected' : ''}>Todas (${DB.solicitacoes.length})</option>
+    </select>
+  </div>
+  ${lista.length ? `<div class="list">${lista.map(cardSolicitacao).join('')}</div>` : vazio('Nenhum pedido nesta situação.', '📝')}`;
+}
+
+function viewSolicitacao() {
+  const s = acharSolic(S.params.id);
+  if (!s) return vazio('Pedido não encontrado.', '🔍');
+  const u = acharUsuaria(s.usuariaId) || {};
+  const st = STATUS_SOLIC[s.status];
+  const cob = DB.cobrancas.filter(c => c.solicitacaoId === s.id);
+  const gerente = ehGerente();
+  return `${cabecalho('Pedido — ' + s.nomeEvento, 'Criado em ' + fmtDataHora(s.criadoEm),
+    `<button class="btn ghost" onclick="ir('${gerente ? 'solicitacoes' : 'meus-pedidos'}')">← Voltar</button>`)}
+  <div class="card card-pad">
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <span class="badge ${st.cls}">${st.ic} ${st.rot}</span>
+      ${estaAtrasada(s) ? '<span class="badge b-danger">⚠ Devolução atrasada</span>' : ''}
+    </div>
+    <dl class="kv">
+      <dt>Solicitante</dt><dd>${esc(u.nome || '—')}</dd>
+      <dt>E-mail</dt><dd>${esc(u.email || '—')}</dd>
+      ${u.telefone ? `<dt>Telefone</dt><dd>${esc(u.telefone)}</dd>` : ''}
+      <dt>Evento</dt><dd>${esc(s.nomeEvento)}</dd>
+      <dt>Local</dt><dd>${esc(s.localEvento)}</dd>
+      <dt>Retirada</dt><dd>${fmtData(s.dataEmprestimo)}</dd>
+      <dt>Devolução prevista</dt><dd>${fmtData(s.dataDevolucaoPrevista)}</dd>
+      ${s.observacoes ? `<dt>Observações</dt><dd>${nlbr(s.observacoes)}</dd>` : ''}
+      ${s.obsGerente ? `<dt>Retorno da gerência</dt><dd>${nlbr(s.obsGerente)}</dd>` : ''}
+      ${s.devolvidoEm ? `<dt>Devolvido em</dt><dd>${fmtDataHora(s.devolvidoEm)}</dd>` : ''}
+    </dl>
+    <div class="section-title">📦 Itens do pedido</div>
+    <div class="grid g-auto">${s.itens.map(id => {
+      const it = acharItem(id);
+      const dev = (s.devolucoes || {})[id];
+      return `<div class="card item-card">
+        <div class="item-img${it && it.imagem ? '' : ' sem-foto'}" ${it && it.imagem ? `style="background-image:url('${it.imagem}')"` : ''}>${it && it.imagem ? '' : '📦'}</div>
+        <div class="item-body"><h4>${esc(it ? it.nome : 'Item removido do catálogo')}</h4>
+        ${it ? `<span class="cat">${esc(it.categoria)}</span>` : ''}
+        ${dev ? `<span class="badge ${dev.estado === 'bom' ? 'b-ok' : dev.estado === 'danificado' ? 'b-danger' : 'b-warn'}">${ESTADO_ROT[dev.estado]}</span>
+          ${dev.observacao ? `<div class="small muted">${esc(dev.observacao)}</div>` : ''}` : ''}
+        </div></div>`;
+    }).join('')}</div>
+    ${cob.length ? `<div class="section-title">💰 Pagamentos deste pedido</div>${tabelaCobrancas(cob, gerente)}` : ''}
+    ${gerente ? `<div class="btn-row" style="margin-top:18px">
+      ${s.status === 'pendente' ? `<button class="btn ok" onclick="aprovar('${s.id}')">✔ Aprovar pedido</button>
+        <button class="btn danger" onclick="abrirRejeicao('${s.id}')">✖ Recusar pedido</button>` : ''}
+      ${s.status === 'aprovado' ? `<button class="btn gold" onclick="ir('devolucao',{id:'${s.id}'})">↩️ Registrar devolução</button>` : ''}
+      <button class="btn ghost" onclick="abrirObservacao('${s.id}')">💬 Adicionar observação</button>
+    </div>` : (s.status === 'pendente' ? `<div class="btn-row" style="margin-top:18px">
+      <button class="btn ghost" onclick="cancelarPedido('${s.id}')">Cancelar meu pedido</button></div>` : '')}
+  </div>`;
+}
+
+function aprovar(id) {
+  const s = acharSolic(id);
+  if (!s || s.status !== 'pendente') return;
+  const ocupados = s.itens.filter(i => { const it = acharItem(i); return it && it.status === 'emprestado'; });
+  const aviso = ocupados.length ? `<br><span class="small" style="color:var(--danger)">Atenção: ${ocupados.length} item(ns) já está(ão) emprestado(s) em outro pedido.</span>` : '';
+  confirmar('Aprovar pedido', `Aprovar o empréstimo para <b>${esc(s.nomeEvento)}</b>?<br>
+    Será gerada uma cobrança de <b>${fmtMoeda(DB.config.taxaAluguel)}</b> referente ao empréstimo.${aviso}`, () => {
+    s.status = 'aprovado'; s.aprovadoEm = Date.now(); s.aprovadoPor = DB.sessao;
+    DB.cobrancas.push({
+      id: uid('c'), usuariaId: s.usuariaId, solicitacaoId: s.id, tipo: 'aluguel',
+      valor: Number(DB.config.taxaAluguel) || 0,
+      descricao: 'Taxa de empréstimo — ' + s.nomeEvento, status: 'pendente', criadoEm: Date.now()
+    });
+    notificar(s.usuariaId, 'Pedido aprovado ✔',
+      `Seu pedido para "${s.nomeEvento}" foi aprovado. Retirada em ${fmtData(s.dataEmprestimo)} e devolução até ${fmtData(s.dataDevolucaoPrevista)}. Foi gerada uma cobrança de ${fmtMoeda(DB.config.taxaAluguel)}.`, 'aprovado');
+    recalcularStatusItens(); salvarDB(); render();
+    toast('Pedido aprovado e cobrança gerada.', 'ok');
+  });
+}
+
+function abrirRejeicao(id) {
+  const s = acharSolic(id);
+  if (!s) return;
+  modal('Recusar pedido', `
+    <div class="field"><label>Motivo (será enviado à solicitante)</label>
+      <textarea id="m-motivo" placeholder="Ex.: os itens já estão reservados nessa data."></textarea></div>`,
+    [['Cancelar', 'ghost', 'fecharModal()'], ['Recusar pedido', 'danger', `rejeitar('${id}')`]]);
+}
+function rejeitar(id) {
+  const s = acharSolic(id); if (!s) return;
+  const motivo = ($('#m-motivo').value || '').trim();
+  s.status = 'rejeitado'; s.obsGerente = motivo; s.decididoEm = Date.now();
+  notificar(s.usuariaId, 'Pedido recusado',
+    `Seu pedido para "${s.nomeEvento}" não pôde ser aprovado.` + (motivo ? ' Motivo: ' + motivo : ''), 'rejeitado');
+  recalcularStatusItens(); salvarDB(); fecharModal(); render();
+  toast('Pedido recusado.', 'ok');
+}
+
+function abrirObservacao(id) {
+  const s = acharSolic(id); if (!s) return;
+  modal('Observação da gerência', `
+    <div class="field"><label>Observação</label>
+      <textarea id="m-obs" placeholder="Anotação visível para a solicitante">${esc(s.obsGerente || '')}</textarea></div>`,
+    [['Cancelar', 'ghost', 'fecharModal()'], ['Salvar', '', `salvarObservacao('${id}')`]]);
+}
+function salvarObservacao(id) {
+  const s = acharSolic(id); if (!s) return;
+  s.obsGerente = $('#m-obs').value.trim();
+  notificar(s.usuariaId, 'Nova observação no seu pedido', `Pedido "${s.nomeEvento}": ${s.obsGerente}`, 'info');
+  salvarDB(); fecharModal(); render(); toast('Observação salva.', 'ok');
+}
+
+function cancelarPedido(id) {
+  const s = acharSolic(id);
+  if (!s || s.status !== 'pendente') return;
+  confirmar('Cancelar pedido', `Cancelar o pedido para <b>${esc(s.nomeEvento)}</b>?`, () => {
+    s.status = 'cancelado';
+    DB.usuarias.filter(u => u.papel === 'gerente').forEach(g =>
+      notificar(g.id, 'Pedido cancelado', `${nomeUsuaria(s.usuariaId)} cancelou o pedido "${s.nomeEvento}".`, 'info'));
+    salvarDB(); ir('meus-pedidos'); toast('Pedido cancelado.', 'ok');
+  });
+}
+
+/* =====================================================================
+   GERÊNCIA — Empréstimos em aberto e devoluções
+   ===================================================================== */
+function viewEmprestimos() {
+  const ativos = DB.solicitacoes.filter(s => s.status === 'aprovado')
+    .sort((a, b) => a.dataDevolucaoPrevista.localeCompare(b.dataDevolucaoPrevista));
+  const devolvidos = DB.solicitacoes.filter(s => s.status === 'devolvido')
+    .sort((a, b) => (b.devolvidoEm || 0) - (a.devolvidoEm || 0)).slice(0, 10);
+  return `${cabecalho('Empréstimos', 'Itens que estão fora do gemach e registro de devolução')}
+  <div class="section-title">🔄 Em aberto (${ativos.length})</div>
+  ${ativos.length ? `<div class="list">${ativos.map(cardSolicitacao).join('')}</div>` : vazio('Nenhum empréstimo em aberto.', '📦')}
+  <div class="section-title">✔ Devoluções recentes</div>
+  ${devolvidos.length ? `<div class="list">${devolvidos.map(cardSolicitacao).join('')}</div>` : vazio('Nenhuma devolução registrada ainda.', '↩️')}`;
+}
+
+function viewDevolucao() {
+  const s = acharSolic(S.params.id);
+  if (!s) return vazio('Pedido não encontrado.', '🔍');
+  return `${cabecalho('Registrar devolução', s.nomeEvento + ' · ' + nomeUsuaria(s.usuariaId),
+    `<button class="btn ghost" onclick="ir('emprestimos')">← Voltar</button>`)}
+  <form class="card card-pad" onsubmit="return registrarDevolucao(event,'${s.id}')">
+    <p class="small muted" style="margin-bottom:14px">Informe o estado de cada item devolvido. Itens danificados geram uma cobrança adicional.</p>
+    ${s.itens.map((id, ix) => { const it = acharItem(id); return `
+      <div class="card card-pad" style="margin-bottom:12px;box-shadow:none">
+        <div class="row" style="gap:11px;margin-bottom:10px">
+          <div class="prev" style="width:52px;height:52px;border-radius:10px;background:#EAF0F7 center/cover no-repeat;display:grid;place-items:center;${it && it.imagem ? `background-image:url('${it.imagem}')` : ''}">${it && it.imagem ? '' : '📦'}</div>
+          <b>${esc(it ? it.nome : 'Item removido')}</b>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Estado do item</label>
+            <select name="estado_${ix}" onchange="mostrarValorDano(${ix})">
+              ${ESTADOS_DEV.map(e => `<option value="${e}">${ESTADO_ROT[e]}</option>`).join('')}
+            </select></div>
+          <div class="field" id="dano_${ix}" style="display:none"><label>Valor a cobrar pelo dano (R$)</label>
+            <input type="number" name="valor_${ix}" min="0" step="0.01" placeholder="Ex.: 120,00"></div>
+        </div>
+        <div class="field"><label>Observação sobre o item</label>
+          <input type="text" name="obs_${ix}" placeholder="Ex.: faltam 2 pratos; toalha manchada…"></div>
+      </div>`; }).join('')}
+    <div class="field"><label>Observação geral da devolução</label>
+      <textarea name="obsGeral" placeholder="Anotação sobre a devolução como um todo"></textarea></div>
+    <div class="btn-row"><button class="btn ok" type="submit">✔ Confirmar devolução</button>
+      <button class="btn ghost" type="button" onclick="ir('emprestimos')">Cancelar</button></div>
+  </form>`;
+}
+function mostrarValorDano(ix) {
+  const sel = document.querySelector(`[name=estado_${ix}]`);
+  document.querySelector('#dano_' + ix).style.display = sel.value === 'danificado' ? '' : 'none';
+}
+
+function registrarDevolucao(ev, id) {
+  ev.preventDefault();
+  const f = ev.target, s = acharSolic(id);
+  if (!s) return false;
+  s.devolucoes = {};
+  let totalDano = 0;
+  s.itens.forEach((itemId, ix) => {
+    const estado = f['estado_' + ix].value;
+    const obs = f['obs_' + ix].value.trim();
+    s.devolucoes[itemId] = { estado, observacao: obs };
+    const it = acharItem(itemId);
+    if (estado === 'danificado') {
+      const valor = Number(f['valor_' + ix].value) || 0;
+      totalDano += valor;
+      if (valor > 0) DB.cobrancas.push({
+        id: uid('c'), usuariaId: s.usuariaId, solicitacaoId: s.id, tipo: 'dano', valor,
+        descricao: 'Dano — ' + (it ? it.nome : 'item') + (obs ? ' (' + obs + ')' : ''),
+        status: 'pendente', criadoEm: Date.now()
+      });
+      if (it) it.status = 'manutencao';
+    }
+  });
+  s.status = 'devolvido';
+  s.devolvidoEm = Date.now();
+  s.obsDevolucao = f.obsGeral.value.trim();
+  notificar(s.usuariaId, 'Devolução registrada ✔',
+    `A devolução dos itens do evento "${s.nomeEvento}" foi registrada.` +
+    (totalDano > 0 ? ` Foi gerada uma cobrança adicional de ${fmtMoeda(totalDano)} por itens danificados.` : ' Obrigada pelo cuidado com os itens!'),
+    totalDano > 0 ? 'cobranca' : 'devolvido');
+  recalcularStatusItens(); salvarDB(); ir('emprestimos');
+  toast('Devolução registrada.' + (totalDano > 0 ? ' Cobrança por dano gerada.' : ''), 'ok');
+  return false;
+}
+
+/* =====================================================================
+   GERÊNCIA — Pagamentos
+   ===================================================================== */
+const TIPO_COB = { aluguel: 'Taxa de empréstimo', dano: 'Dano em item' };
+
+function tabelaCobrancas(lista, gerente) {
+  if (!lista.length) return vazio('Nenhuma cobrança registrada.', '💰');
+  return `<div class="table-wrap"><table>
+    <thead><tr>
+      <th>Quem deve</th><th>Motivo</th><th>Valor</th><th>Situação</th><th>Criada em</th>${gerente ? '<th>Ações</th>' : ''}
+    </tr></thead><tbody>
+    ${lista.map(c => `<tr>
+      <td>${esc(nomeUsuaria(c.usuariaId))}<div class="small muted">${esc((acharUsuaria(c.usuariaId) || {}).email || '')}</div></td>
+      <td>${esc(TIPO_COB[c.tipo] || c.tipo)}<div class="small muted">${esc(c.descricao)}</div></td>
+      <td><b>${fmtMoeda(c.valor)}</b></td>
+      <td>${c.status === 'pago'
+        ? `<span class="badge b-ok">✔ Pago</span><div class="small muted">${fmtData(new Date(c.pagoEm).toISOString())}${c.valorPago != null && c.valorPago !== c.valor ? ' · ' + fmtMoeda(c.valorPago) : ''}</div>`
+        : '<span class="badge b-warn">⏳ Em aberto</span>'}</td>
+      <td class="small">${fmtDataHora(c.criadoEm)}</td>
+      ${gerente ? `<td><div class="btn-row">
+        ${c.status === 'pendente' ? `<button class="btn sm ok" onclick="abrirBaixa('${c.id}')">Registrar pagamento</button>` : ''}
+        <button class="btn sm ghost" onclick="excluirCobranca('${c.id}')">🗑️</button></div></td>` : ''}
+    </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function viewCobrancas() {
+  const f = S.filtroPag;
+  const todas = DB.cobrancas.slice().sort((a, b) => b.criadoEm - a.criadoEm);
+  const lista = f === 'todas' ? todas : todas.filter(c => c.status === f);
+  const aberto = todas.filter(c => c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+  const pago = todas.filter(c => c.status === 'pago').reduce((t, c) => t + (c.valorPago != null ? c.valorPago : c.valor), 0);
+  const devedoras = {};
+  todas.filter(c => c.status === 'pendente').forEach(c => devedoras[c.usuariaId] = (devedoras[c.usuariaId] || 0) + c.valor);
+  return `${cabecalho('Pagamentos', 'Taxa de ' + fmtMoeda(DB.config.taxaAluguel) + ' por empréstimo aprovado e cobranças por danos',
+    `<button class="btn" onclick="abrirCobrancaManual()">➕ Nova cobrança</button>`)}
+  <div class="grid g-stats">
+    <div class="stat d"><div class="n">${fmtMoeda(aberto)}</div><div class="l">Em aberto</div></div>
+    <div class="stat b"><div class="n">${fmtMoeda(pago)}</div><div class="l">Recebido</div></div>
+    <div class="stat c"><div class="n">${Object.keys(devedoras).length}</div><div class="l">Usuárias com pendências</div></div>
+  </div>
+  <div class="toolbar" style="margin-top:16px">
+    <select onchange="S.filtroPag=this.value;render()">
+      <option value="todas" ${f === 'todas' ? 'selected' : ''}>Todas as cobranças (${todas.length})</option>
+      <option value="pendente" ${f === 'pendente' ? 'selected' : ''}>Em aberto (${todas.filter(c => c.status === 'pendente').length})</option>
+      <option value="pago" ${f === 'pago' ? 'selected' : ''}>Pagas (${todas.filter(c => c.status === 'pago').length})</option>
+    </select>
+  </div>
+  ${tabelaCobrancas(lista, true)}
+  ${Object.keys(devedoras).length ? `<div class="section-title">⚠️ Quem ainda deve</div>
+    <div class="list">${Object.entries(devedoras).sort((a, b) => b[1] - a[1]).map(([uid_, v]) => {
+      const u = acharUsuaria(uid_) || {};
+      return `<div class="li"><div class="li-head"><div><h4>${esc(u.nome || '—')}</h4>
+        <div class="small muted">${esc(u.email || '')} ${u.telefone ? '· ' + esc(u.telefone) : ''}</div></div>
+        <span class="badge b-danger">${fmtMoeda(v)}</span></div></div>`;
+    }).join('')}</div>` : ''}`;
+}
+
+function abrirBaixa(id) {
+  const c = DB.cobrancas.find(x => x.id === id); if (!c) return;
+  modal('Registrar pagamento', `
+    <p class="small muted" style="margin-bottom:14px">${esc(nomeUsuaria(c.usuariaId))} — ${esc(c.descricao)}</p>
+    <div class="form-grid">
+      <div class="field"><label>Valor recebido (R$)</label>
+        <input type="number" id="m-valor" step="0.01" min="0" value="${c.valor}"></div>
+      <div class="field"><label>Data do pagamento</label>
+        <input type="date" id="m-data" value="${hoje()}"></div>
+    </div>
+    <div class="field"><label>Observação</label>
+      <input type="text" id="m-obs-pag" placeholder="Ex.: pago via Pix"></div>`,
+    [['Cancelar', 'ghost', 'fecharModal()'], ['Confirmar recebimento', 'ok', `confirmarBaixa('${id}')`]]);
+}
+function confirmarBaixa(id) {
+  const c = DB.cobrancas.find(x => x.id === id); if (!c) return;
+  c.status = 'pago';
+  c.valorPago = Number($('#m-valor').value) || 0;
+  c.pagoEm = new Date($('#m-data').value + 'T12:00:00').getTime();
+  c.obsPagamento = $('#m-obs-pag').value.trim();
+  notificar(c.usuariaId, 'Pagamento registrado ✔',
+    `Recebemos ${fmtMoeda(c.valorPago)} referente a: ${c.descricao}. Obrigada!`, 'pago');
+  salvarDB(); fecharModal(); render(); toast('Pagamento registrado.', 'ok');
+}
+function excluirCobranca(id) {
+  const c = DB.cobrancas.find(x => x.id === id); if (!c) return;
+  confirmar('Excluir cobrança', `Excluir a cobrança de <b>${fmtMoeda(c.valor)}</b> de ${esc(nomeUsuaria(c.usuariaId))}?`, () => {
+    DB.cobrancas = DB.cobrancas.filter(x => x.id !== id);
+    salvarDB(); render(); toast('Cobrança excluída.', 'ok');
+  });
+}
+function abrirCobrancaManual() {
+  const us = DB.usuarias.filter(u => u.papel === 'usuaria');
+  if (!us.length) { toast('Nenhuma usuária cadastrada.', 'err'); return; }
+  modal('Nova cobrança', `
+    <div class="field"><label>Usuária</label>
+      <select id="m-usuaria">${us.map(u => `<option value="${u.id}">${esc(u.nome)} — ${esc(u.email)}</option>`).join('')}</select></div>
+    <div class="form-grid">
+      <div class="field"><label>Tipo</label>
+        <select id="m-tipo"><option value="aluguel">Taxa de empréstimo</option><option value="dano">Dano em item</option></select></div>
+      <div class="field"><label>Valor (R$)</label>
+        <input type="number" id="m-valor2" step="0.01" min="0" value="${DB.config.taxaAluguel}"></div>
+    </div>
+    <div class="field"><label>Descrição</label>
+      <input type="text" id="m-desc" placeholder="Motivo da cobrança"></div>`,
+    [['Cancelar', 'ghost', 'fecharModal()'], ['Criar cobrança', '', 'criarCobrancaManual()']]);
+}
+function criarCobrancaManual() {
+  const c = {
+    id: uid('c'), usuariaId: $('#m-usuaria').value, solicitacaoId: '',
+    tipo: $('#m-tipo').value, valor: Number($('#m-valor2').value) || 0,
+    descricao: $('#m-desc').value.trim() || 'Cobrança avulsa', status: 'pendente', criadoEm: Date.now()
+  };
+  DB.cobrancas.push(c);
+  notificar(c.usuariaId, 'Nova cobrança', `${c.descricao} — ${fmtMoeda(c.valor)}.`, 'cobranca');
+  salvarDB(); fecharModal(); render(); toast('Cobrança criada.', 'ok');
+}
+
+/* =====================================================================
+   GERÊNCIA — Relatórios
+   ===================================================================== */
+function viewRelatorios() {
+  const efetivos = DB.solicitacoes.filter(s => ['aprovado', 'devolvido'].includes(s.status));
+  const porItem = {}, porUsuaria = {}, porData = {};
+  efetivos.forEach(s => {
+    porUsuaria[s.usuariaId] = (porUsuaria[s.usuariaId] || 0) + 1;
+    porData[s.dataEmprestimo] = (porData[s.dataEmprestimo] || 0) + 1;
+    s.itens.forEach(id => porItem[id] = (porItem[id] || 0) + 1);
+  });
+  const top = (obj, rot, n) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n || 5).map(([k, v]) => [rot(k), v]);
+  const itensTop = top(porItem, id => (acharItem(id) || {}).nome || 'Item removido');
+  const usTop = top(porUsuaria, id => nomeUsuaria(id));
+  const datasTop = top(porData, d => fmtData(d));
+  const maxI = itensTop.length ? itensTop[0][1] : 1, maxU = usTop.length ? usTop[0][1] : 1, maxD = datasTop.length ? datasTop[0][1] : 1;
+  const rank = (lista, max) => lista.length ? `<div class="list">${lista.map(([n, v], i) => `
+    <div class="li" style="padding:11px 13px">
+      <div class="row" style="justify-content:space-between"><b>${i + 1}. ${esc(n)}</b><span class="badge b-info">${v}×</span></div>
+      <div class="bar" style="margin-top:8px"><span style="width:${Math.round(v / max * 100)}%"></span></div>
+    </div>`).join('')}</div>` : vazio('Ainda sem dados suficientes.', '📈');
+
+  const recebido = DB.cobrancas.filter(c => c.status === 'pago').reduce((t, c) => t + (c.valorPago != null ? c.valorPago : c.valor), 0);
+  const emAberto = DB.cobrancas.filter(c => c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+  const danificados = DB.solicitacoes.reduce((t, s) => t + Object.values(s.devolucoes || {}).filter(d => d.estado === 'danificado').length, 0);
+
+  return `${cabecalho('Relatórios e estatísticas', 'Baseado em ' + efetivos.length + ' empréstimo(s) aprovado(s)')}
+  <div class="grid g-stats">
+    <div class="stat a"><div class="n">${efetivos.length}</div><div class="l">Empréstimos realizados</div></div>
+    <div class="stat b"><div class="n">${fmtMoeda(recebido)}</div><div class="l">Total recebido</div></div>
+    <div class="stat d"><div class="n">${fmtMoeda(emAberto)}</div><div class="l">Total em aberto</div></div>
+    <div class="stat c"><div class="n">${danificados}</div><div class="l">Itens devolvidos com dano</div></div>
+  </div>
+  <div class="section-title">🏆 Itens mais emprestados</div>${rank(itensTop, maxI)}
+  <div class="section-title">👑 Usuárias mais frequentes</div>${rank(usTop, maxU)}
+  <div class="section-title">📅 Datas de maior procura</div>${rank(datasTop, maxD)}
+  <div class="section-title">📚 Histórico completo</div>
+  ${DB.solicitacoes.length ? `<div class="table-wrap"><table>
+    <thead><tr><th>Solicitante</th><th>Evento</th><th>Local</th><th>Retirada</th><th>Devolução</th><th>Itens</th><th>Situação</th><th>Pagamento</th></tr></thead>
+    <tbody>${DB.solicitacoes.slice().sort((a, b) => b.criadoEm - a.criadoEm).map(s => {
+      const cs = DB.cobrancas.filter(c => c.solicitacaoId === s.id);
+      const dev = cs.filter(c => c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+      return `<tr>
+        <td>${esc(nomeUsuaria(s.usuariaId))}</td><td>${esc(s.nomeEvento)}</td><td>${esc(s.localEvento)}</td>
+        <td>${fmtData(s.dataEmprestimo)}</td>
+        <td>${fmtData(s.dataDevolucaoPrevista)}${s.devolvidoEm ? `<div class="small muted">devolvido ${fmtData(new Date(s.devolvidoEm).toISOString())}</div>` : ''}</td>
+        <td class="small">${s.itens.map(id => esc((acharItem(id) || {}).nome || 'removido')).join('<br>')}</td>
+        <td><span class="badge ${STATUS_SOLIC[s.status].cls}">${STATUS_SOLIC[s.status].rot}</span></td>
+        <td>${cs.length ? (dev > 0 ? `<span class="badge b-warn">Deve ${fmtMoeda(dev)}</span>` : '<span class="badge b-ok">Quitado</span>') : '<span class="muted small">—</span>'}</td>
+      </tr>`;
+    }).join('')}</tbody></table></div>` : vazio('Nenhum pedido registrado ainda.', '📚')}`;
+}
+
+/* =====================================================================
+   GERÊNCIA — Usuárias e configurações
+   ===================================================================== */
+function viewUsuarias() {
+  return `${cabecalho('Usuárias', DB.usuarias.length + ' conta(s) cadastrada(s)')}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Nome</th><th>Contato</th><th>Perfil</th><th>Empréstimos</th><th>Em aberto</th><th>Ações</th></tr></thead>
+    <tbody>${DB.usuarias.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(u => {
+      const emp = DB.solicitacoes.filter(s => s.usuariaId === u.id && ['aprovado', 'devolvido'].includes(s.status)).length;
+      const dev = DB.cobrancas.filter(c => c.usuariaId === u.id && c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+      return `<tr>
+        <td><b>${esc(u.nome)}</b><div class="small muted">desde ${fmtData(new Date(u.criadoEm).toISOString())}</div></td>
+        <td class="small">${esc(u.email)}${u.telefone ? '<br>' + esc(u.telefone) : ''}</td>
+        <td>${u.papel === 'gerente' ? '<span class="badge b-info">Gerente</span>' : '<span class="badge b-gray">Usuária</span>'}</td>
+        <td>${emp}</td>
+        <td>${dev > 0 ? `<span class="badge b-warn">${fmtMoeda(dev)}</span>` : '<span class="muted">—</span>'}</td>
+        <td><div class="btn-row">
+          ${u.id !== DB.sessao ? `<button class="btn sm ghost" onclick="alternarPapel('${u.id}')">${u.papel === 'gerente' ? 'Tornar usuária' : 'Tornar gerente'}</button>
+          <button class="btn sm ghost" onclick="excluirUsuaria('${u.id}')">🗑️</button>` : '<span class="small muted">você</span>'}
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+function alternarPapel(id) {
+  const u = acharUsuaria(id); if (!u) return;
+  const novo = u.papel === 'gerente' ? 'usuaria' : 'gerente';
+  confirmar('Alterar perfil', `Alterar o perfil de <b>${esc(u.nome)}</b> para <b>${novo === 'gerente' ? 'gerente' : 'usuária'}</b>?`, () => {
+    u.papel = novo;
+    notificar(u.id, 'Seu perfil foi atualizado',
+      novo === 'gerente' ? 'Você agora tem acesso de gerência do gemach.' : 'Seu acesso agora é de usuária.', 'info');
+    salvarDB(); render(); toast('Perfil atualizado.', 'ok');
+  });
+}
+function excluirUsuaria(id) {
+  const u = acharUsuaria(id); if (!u) return;
+  const pend = DB.solicitacoes.some(s => s.usuariaId === id && s.status === 'aprovado');
+  if (pend) { toast('Esta usuária tem itens emprestados em aberto.', 'err'); return; }
+  confirmar('Excluir conta', `Excluir a conta de <b>${esc(u.nome)}</b>? O histórico de pedidos é mantido.`, () => {
+    DB.usuarias = DB.usuarias.filter(x => x.id !== id);
+    salvarDB(); render(); toast('Conta excluída.', 'ok');
+  });
+}
+
+function viewConfig() {
+  const c = DB.config;
+  return `${cabecalho('Configurações', 'Ajustes gerais do gemach', `<button class="btn ghost" onclick="ir('painel')">← Voltar</button>`)}
+  <form class="card card-pad" style="max-width:620px" onsubmit="return salvarConfig(event)">
+    <div class="field"><label>Nome do gemach</label><input type="text" name="nomeGemach" value="${esc(c.nomeGemach)}"></div>
+    <div class="field"><label>Taxa por empréstimo aprovado (R$)</label>
+      <input type="number" name="taxaAluguel" step="0.01" min="0" value="${c.taxaAluguel}">
+      <div class="hint">Valor cobrado automaticamente a cada pedido aprovado. Padrão: R$ 300,00.</div></div>
+    <div class="form-grid">
+      <div class="field"><label>E-mail de contato da gerência</label><input type="email" name="contatoEmail" value="${esc(c.contatoEmail)}"></div>
+      <div class="field"><label>Telefone / WhatsApp</label><input type="tel" name="contatoTelefone" value="${esc(c.contatoTelefone)}"></div>
+    </div>
+    <div class="btn-row"><button class="btn" type="submit">💾 Salvar configurações</button></div>
+  </form>
+  <div class="card card-pad" style="max-width:620px;margin-top:16px">
+    <div class="section-title" style="margin-top:0">🗄️ Cópia de segurança</div>
+    <p class="small muted" style="margin-bottom:12px">Os dados ficam guardados neste navegador. Faça uma cópia periodicamente e guarde o arquivo em local seguro.</p>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="backupJSON()">⬇️ Baixar cópia (JSON)</button>
+      <label class="btn ghost" style="cursor:pointer">⬆️ Restaurar cópia<input type="file" accept="application/json" style="display:none" onchange="restaurarJSON(this)"></label>
+    </div>
+  </div>`;
+}
+function salvarConfig(ev) {
+  ev.preventDefault();
+  const f = ev.target;
+  DB.config.nomeGemach = f.nomeGemach.value.trim() || 'Gemach da Sinagoga';
+  DB.config.taxaAluguel = Number(f.taxaAluguel.value) || 0;
+  DB.config.contatoEmail = f.contatoEmail.value.trim();
+  DB.config.contatoTelefone = f.contatoTelefone.value.trim();
+  salvarDB(); render(); toast('Configurações salvas.', 'ok');
+  return false;
+}
+
+/* =====================================================================
+   GERÊNCIA — Exportação para Excel (CSV compatível) e backup
+   ===================================================================== */
+function baixarArquivo(nome, conteudo, tipo) {
+  const blob = new Blob([conteudo], { type: tipo || 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function paraCSV(cabecalhos, linhas) {
+  const cel = v => {
+    const s = String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ');
+    return '"' + s + '"';
+  };
+  // separador ";" e BOM: abre corretamente no Excel em português
+  return '\uFEFF' + [cabecalhos, ...linhas].map(l => l.map(cel).join(';')).join('\r\n');
+}
+const carimbo = () => new Date().toISOString().slice(0, 10);
+
+function exportarItens() {
+  baixarArquivo(`gemach-itens-${carimbo()}.csv`, paraCSV(
+    ['Nome', 'Categoria', 'Descrição', 'Status', 'Cadastrado em', 'Vezes emprestado'],
+    DB.itens.map(i => [i.nome, i.categoria, i.descricao,
+      i.status === 'disponivel' ? 'Disponível' : i.status === 'emprestado' ? 'Emprestado' : 'Em manutenção',
+      fmtData(new Date(i.criadoEm).toISOString()),
+      DB.solicitacoes.filter(s => ['aprovado', 'devolvido'].includes(s.status) && s.itens.includes(i.id)).length])));
+  toast('Planilha de itens baixada.', 'ok');
+}
+function exportarEmprestimos() {
+  baixarArquivo(`gemach-emprestimos-${carimbo()}.csv`, paraCSV(
+    ['Solicitante', 'E-mail', 'Telefone', 'Evento', 'Local', 'Retirada', 'Devolução prevista', 'Devolvido em', 'Situação', 'Itens', 'Estado na devolução', 'Observações', 'Retorno da gerência'],
+    DB.solicitacoes.slice().sort((a, b) => a.criadoEm - b.criadoEm).map(s => {
+      const u = acharUsuaria(s.usuariaId) || {};
+      return [u.nome || '', u.email || '', u.telefone || '', s.nomeEvento, s.localEvento,
+        fmtData(s.dataEmprestimo), fmtData(s.dataDevolucaoPrevista),
+        s.devolvidoEm ? fmtData(new Date(s.devolvidoEm).toISOString()) : '',
+        STATUS_SOLIC[s.status].rot,
+        s.itens.map(id => (acharItem(id) || {}).nome || 'item removido').join(' | '),
+        Object.entries(s.devolucoes || {}).map(([id, d]) => ((acharItem(id) || {}).nome || 'item') + ': ' + ESTADO_ROT[d.estado] + (d.observacao ? ' (' + d.observacao + ')' : '')).join(' | '),
+        s.observacoes || '', s.obsGerente || ''];
+    })));
+  toast('Planilha de empréstimos baixada.', 'ok');
+}
+function exportarCobrancas() {
+  baixarArquivo(`gemach-pagamentos-${carimbo()}.csv`, paraCSV(
+    ['Usuária', 'E-mail', 'Tipo', 'Descrição', 'Evento', 'Valor (R$)', 'Situação', 'Criada em', 'Paga em', 'Valor pago (R$)', 'Observação'],
+    DB.cobrancas.slice().sort((a, b) => a.criadoEm - b.criadoEm).map(c => {
+      const u = acharUsuaria(c.usuariaId) || {};
+      const s = acharSolic(c.solicitacaoId);
+      return [u.nome || '', u.email || '', TIPO_COB[c.tipo] || c.tipo, c.descricao, s ? s.nomeEvento : '',
+        Number(c.valor).toFixed(2).replace('.', ','), c.status === 'pago' ? 'Pago' : 'Em aberto',
+        fmtData(new Date(c.criadoEm).toISOString()),
+        c.pagoEm ? fmtData(new Date(c.pagoEm).toISOString()) : '',
+        c.valorPago != null ? Number(c.valorPago).toFixed(2).replace('.', ',') : '', c.obsPagamento || ''];
+    })));
+  toast('Planilha de pagamentos baixada.', 'ok');
+}
+function exportarUsuarias() {
+  baixarArquivo(`gemach-usuarias-${carimbo()}.csv`, paraCSV(
+    ['Nome', 'E-mail', 'Telefone', 'Perfil', 'Cadastrada em', 'Empréstimos', 'Total pago (R$)', 'Em aberto (R$)'],
+    DB.usuarias.map(u => {
+      const cs = DB.cobrancas.filter(c => c.usuariaId === u.id);
+      const pago = cs.filter(c => c.status === 'pago').reduce((t, c) => t + (c.valorPago != null ? c.valorPago : c.valor), 0);
+      const aberto = cs.filter(c => c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+      return [u.nome, u.email, u.telefone || '', u.papel === 'gerente' ? 'Gerente' : 'Usuária',
+        fmtData(new Date(u.criadoEm).toISOString()),
+        DB.solicitacoes.filter(s => s.usuariaId === u.id && ['aprovado', 'devolvido'].includes(s.status)).length,
+        pago.toFixed(2).replace('.', ','), aberto.toFixed(2).replace('.', ',')];
+    })));
+  toast('Planilha de usuárias baixada.', 'ok');
+}
+function exportarTudo() {
+  exportarItens(); setTimeout(exportarEmprestimos, 400);
+  setTimeout(exportarCobrancas, 800); setTimeout(exportarUsuarias, 1200);
+}
+function backupJSON() {
+  const copia = Object.assign({}, DB); delete copia.sessao;
+  baixarArquivo(`gemach-backup-${carimbo()}.json`, JSON.stringify(copia, null, 2), 'application/json');
+  toast('Cópia de segurança baixada.', 'ok');
+}
+function restaurarJSON(input) {
+  const arq = input.files && input.files[0]; if (!arq) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const d = JSON.parse(fr.result);
+      if (!Array.isArray(d.usuarias) || !Array.isArray(d.itens)) throw new Error('formato');
+      confirmar('Restaurar cópia', 'Isto <b>substitui todos os dados atuais</b> pelo conteúdo do arquivo. Deseja continuar?', () => {
+        const sessao = DB.sessao;
+        DB = Object.assign(DB_PADRAO(), d);
+        DB.sessao = DB.usuarias.some(u => u.id === sessao) ? sessao : null;
+        salvarDB(); render(); toast('Dados restaurados.', 'ok');
+      });
+    } catch (e) { toast('Arquivo inválido.', 'err'); }
+    input.value = '';
+  };
+  fr.readAsText(arq);
+}
+
+function viewExportar() {
+  const bloco = (ic, tit, desc, fn, n) => `<div class="card card-pad">
+    <div style="font-size:26px">${ic}</div>
+    <h4 style="font-size:15.5px;font-weight:750;margin:6px 0 3px">${tit}</h4>
+    <p class="small muted" style="margin-bottom:12px">${desc} · ${n} registro(s)</p>
+    <button class="btn ghost block" onclick="${fn}">⬇️ Baixar planilha</button></div>`;
+  return `${cabecalho('Exportar para Excel', 'Os arquivos .csv abrem diretamente no Excel e no Google Planilhas',
+    `<button class="btn gold" onclick="exportarTudo()">⬇️ Baixar tudo</button>`)}
+  <div class="grid g-auto">
+    ${bloco('📦', 'Itens', 'Catálogo completo com status e uso', 'exportarItens()', DB.itens.length)}
+    ${bloco('📝', 'Empréstimos', 'Pedidos, eventos, datas e devoluções', 'exportarEmprestimos()', DB.solicitacoes.length)}
+    ${bloco('💰', 'Pagamentos', 'Cobranças, valores e situação', 'exportarCobrancas()', DB.cobrancas.length)}
+    ${bloco('👥', 'Usuárias', 'Contatos e resumo financeiro', 'exportarUsuarias()', DB.usuarias.length)}
+  </div>
+  <div class="card card-pad" style="margin-top:16px">
+    <div class="section-title" style="margin-top:0">🗄️ Cópia de segurança completa</div>
+    <p class="small muted" style="margin-bottom:12px">Arquivo JSON com todos os dados, para restaurar em outro dispositivo ou navegador.</p>
+    <div class="btn-row"><button class="btn ghost" onclick="backupJSON()">⬇️ Baixar cópia (JSON)</button>
+      <label class="btn ghost" style="cursor:pointer">⬆️ Restaurar cópia<input type="file" accept="application/json" style="display:none" onchange="restaurarJSON(this)"></label></div>
+  </div>`;
+}
+
+/* =====================================================================
+   USUÁRIA — Início, catálogo, novo pedido
+   ===================================================================== */
+function viewInicio() {
+  const u = usuariaAtual();
+  const meus = DB.solicitacoes.filter(s => s.usuariaId === u.id);
+  const ativos = meus.filter(s => s.status === 'aprovado');
+  const pend = meus.filter(s => s.status === 'pendente');
+  const devo = DB.cobrancas.filter(c => c.usuariaId === u.id && c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+  const proximo = ativos.slice().sort((a, b) => a.dataDevolucaoPrevista.localeCompare(b.dataDevolucaoPrevista))[0];
+  return `${cabecalho('Olá, ' + esc(u.nome.split(' ')[0]) + '!', 'Bem-vinda ao ' + DB.config.nomeGemach,
+    `<button class="btn" onclick="ir('novo-pedido')">➕ Novo pedido</button>`)}
+  <div class="grid g-stats">
+    <div class="stat c"><div class="n">${pend.length}</div><div class="l">Pedidos aguardando aprovação</div></div>
+    <div class="stat a"><div class="n">${ativos.length}</div><div class="l">Empréstimos em aberto</div></div>
+    <div class="stat ${devo > 0 ? 'd' : 'b'}"><div class="n">${fmtMoeda(devo)}</div><div class="l">Pagamentos em aberto</div></div>
+  </div>
+  ${proximo ? `<div class="card card-pad" style="margin-top:16px;border-left:4px solid var(--accent)">
+    <b>↩️ Próxima devolução:</b> ${esc(proximo.nomeEvento)} — até <b>${fmtData(proximo.dataDevolucaoPrevista)}</b>
+    ${estaAtrasada(proximo) ? '<span class="badge b-danger" style="margin-left:8px">Atrasada</span>' : ''}
+  </div>` : ''}
+  <div class="section-title">📝 Meus pedidos recentes</div>
+  ${meus.length ? `<div class="list">${meus.slice().sort((a, b) => b.criadoEm - a.criadoEm).slice(0, 4).map(cardMeuPedido).join('')}</div>`
+    : vazio('Você ainda não fez nenhum pedido. Que tal começar agora?', '📝')}
+  <div class="card card-pad" style="margin-top:18px">
+    <b>Precisa falar com a gerência?</b>
+    <div class="small muted" style="margin-top:5px">
+      ${DB.config.contatoEmail ? `✉️ <a href="mailto:${esc(DB.config.contatoEmail)}">${esc(DB.config.contatoEmail)}</a>` : ''}
+      ${DB.config.contatoTelefone ? ` · 📞 <a href="tel:${esc(DB.config.contatoTelefone.replace(/[^0-9+]/g, ''))}">${esc(DB.config.contatoTelefone)}</a>` : ''}
+    </div>
+  </div>`;
+}
+
+function cardMeuPedido(s) {
+  const st = STATUS_SOLIC[s.status];
+  const cs = DB.cobrancas.filter(c => c.solicitacaoId === s.id && c.status === 'pendente')
+    .reduce((t, c) => t + c.valor, 0);
+  return `<div class="li">
+    <div class="li-head">
+      <div><h4>${esc(s.nomeEvento)}</h4><div class="small muted">Pedido em ${fmtDataHora(s.criadoEm)}</div></div>
+      <div class="row" style="gap:6px">${estaAtrasada(s) ? '<span class="badge b-danger">⚠ Atrasado</span>' : ''}
+        <span class="badge ${st.cls}">${st.ic} ${st.rot}</span></div>
+    </div>
+    <div class="li-meta">
+      <span>📍 <b>${esc(s.localEvento)}</b></span>
+      <span>📅 <b>${fmtData(s.dataEmprestimo)}</b> → <b>${fmtData(s.dataDevolucaoPrevista)}</b></span>
+      <span>📦 <b>${s.itens.length}</b> item(ns)</span>
+      ${cs > 0 ? `<span>💰 <b style="color:var(--danger)">${fmtMoeda(cs)} em aberto</b></span>` : ''}
+    </div>
+    ${s.obsGerente ? `<div class="small" style="margin-top:8px;background:#F7FAFD;padding:9px;border-radius:9px">💬 <b>Gerência:</b> ${nlbr(s.obsGerente)}</div>` : ''}
+    <div class="btn-row" style="margin-top:11px">
+      <button class="btn sm ghost" onclick="ir('solicitacao',{id:'${s.id}'})">Ver detalhes</button>
+      ${s.status === 'pendente' ? `<button class="btn sm ghost" onclick="cancelarPedido('${s.id}')">Cancelar</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function viewCatalogo() {
+  return `${cabecalho('Itens do gemach', 'Veja o que está disponível para empréstimo',
+    `<button class="btn" onclick="ir('novo-pedido')">➕ Fazer um pedido</button>`)}
+    ${barraFiltros()}<div id="lista-itens">${gradeItens(false)}</div>`;
+}
+
+function viewNovoPedido() {
+  const disp = DB.itens.filter(i => i.status === 'disponivel').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const outros = DB.itens.filter(i => i.status !== 'disponivel');
+  return `${cabecalho('Novo pedido de empréstimo', 'Preencha os dados do evento e escolha os itens')}
+  <form class="card card-pad" onsubmit="return enviarPedido(event)">
+    <div class="form-grid">
+      <div class="field"><label>Nome do evento <span class="req">*</span></label>
+        <input type="text" name="nomeEvento" required placeholder="Ex.: Brit Milá, Casamento, Kidush"></div>
+      <div class="field"><label>Local do evento <span class="req">*</span></label>
+        <input type="text" name="localEvento" required placeholder="Ex.: Na sinagoga, na minha casa"></div>
+      <div class="field"><label>Data da retirada <span class="req">*</span></label>
+        <input type="date" name="dataEmprestimo" required value="${hoje()}" onchange="ajustarDevolucao(this)"></div>
+      <div class="field"><label>Data prevista de devolução <span class="req">*</span></label>
+        <input type="date" name="dataDevolucaoPrevista" required value="${addDias(hoje(), 3)}"></div>
+    </div>
+    <div class="field"><label>Itens desejados <span class="req">*</span>
+      <span class="small muted" id="conta-itens">(0 selecionados)</span></label>
+      ${disp.length ? `<div class="pick-grid">${disp.map(i => `
+        <label class="pick" onclick="setTimeout(contarItens,0)">
+          <input type="checkbox" name="itens" value="${i.id}" style="width:17px;height:17px;accent-color:var(--primary-2)">
+          <span class="t" ${i.imagem ? `style="background-image:url('${i.imagem}')"` : ''}>${i.imagem ? '' : '📦'}</span>
+          <span><span class="n">${esc(i.nome)}</span><span class="s">${esc(i.categoria)}</span></span>
+        </label>`).join('')}</div>`
+      : '<div class="empty">Nenhum item disponível no momento.</div>'}
+      ${outros.length ? `<div class="hint">${outros.length} item(ns) não aparecem porque estão emprestados ou em manutenção.</div>` : ''}
+    </div>
+    <div class="field"><label>Observações (opcional)</label>
+      <textarea name="observacoes" placeholder="Alguma informação que a gerência precise saber?"></textarea></div>
+    <div class="card card-pad" style="background:#FDF9EC;border-color:#F0E2B8;box-shadow:none;margin-bottom:14px">
+      <b class="small">ℹ️ Sobre o pagamento</b>
+      <div class="small muted" style="margin-top:4px">Cada pedido aprovado gera uma taxa de <b>${fmtMoeda(DB.config.taxaAluguel)}</b>. Itens devolvidos com dano podem gerar cobrança adicional.</div>
+    </div>
+    <div class="btn-row"><button class="btn" type="submit">📨 Enviar pedido</button>
+      <button class="btn ghost" type="button" onclick="ir('inicio')">Cancelar</button></div>
+  </form>`;
+}
+function contarItens() {
+  const marcados = document.querySelectorAll('input[name=itens]:checked');
+  const el = $('#conta-itens');
+  if (el) el.textContent = `(${marcados.length} selecionado${marcados.length === 1 ? '' : 's'})`;
+  document.querySelectorAll('.pick').forEach(p => p.classList.toggle('on', p.querySelector('input').checked));
+}
+function ajustarDevolucao(inp) {
+  const f = inp.form;
+  if (f.dataDevolucaoPrevista.value < inp.value) f.dataDevolucaoPrevista.value = addDias(inp.value, 3);
+}
+
+function enviarPedido(ev) {
+  ev.preventDefault();
+  const f = ev.target;
+  const itens = [...f.querySelectorAll('input[name=itens]:checked')].map(i => i.value);
+  if (!itens.length) { toast('Escolha pelo menos um item.', 'err'); return false; }
+  if (f.dataDevolucaoPrevista.value < f.dataEmprestimo.value) { toast('A devolução não pode ser antes da retirada.', 'err'); return false; }
+  const s = {
+    id: uid('s'), usuariaId: DB.sessao,
+    nomeEvento: f.nomeEvento.value.trim(), localEvento: f.localEvento.value.trim(),
+    dataEmprestimo: f.dataEmprestimo.value, dataDevolucaoPrevista: f.dataDevolucaoPrevista.value,
+    itens, observacoes: f.observacoes.value.trim(), obsGerente: '',
+    status: 'pendente', criadoEm: Date.now(), devolucoes: {}
+  };
+  DB.solicitacoes.push(s);
+  notificar(DB.sessao, 'Pedido enviado', `Seu pedido para "${s.nomeEvento}" foi enviado e aguarda aprovação da gerência.`, 'info');
+  DB.usuarias.filter(u => u.papel === 'gerente').forEach(g =>
+    notificar(g.id, 'Novo pedido de empréstimo',
+      `${nomeUsuaria(DB.sessao)} solicitou ${itens.length} item(ns) para "${s.nomeEvento}" em ${fmtData(s.dataEmprestimo)}.`, 'info'));
+  salvarDB(); ir('meus-pedidos');
+  toast('Pedido enviado! Aguarde a aprovação.', 'ok');
+  return false;
+}
+
+function viewMeusPedidos() {
+  const meus = DB.solicitacoes.filter(s => s.usuariaId === DB.sessao).sort((a, b) => b.criadoEm - a.criadoEm);
+  return `${cabecalho('Meus pedidos', meus.length + ' pedido(s)', `<button class="btn" onclick="ir('novo-pedido')">➕ Novo pedido</button>`)}
+  ${meus.length ? `<div class="list">${meus.map(cardMeuPedido).join('')}</div>` : vazio('Você ainda não fez pedidos.', '📝')}`;
+}
+
+function viewMeusPagamentos() {
+  const cs = DB.cobrancas.filter(c => c.usuariaId === DB.sessao).sort((a, b) => b.criadoEm - a.criadoEm);
+  const aberto = cs.filter(c => c.status === 'pendente').reduce((t, c) => t + c.valor, 0);
+  const pago = cs.filter(c => c.status === 'pago').reduce((t, c) => t + (c.valorPago != null ? c.valorPago : c.valor), 0);
+  return `${cabecalho('Meus pagamentos', 'Taxas de empréstimo e eventuais cobranças por danos')}
+  <div class="grid g-stats">
+    <div class="stat ${aberto > 0 ? 'd' : 'b'}"><div class="n">${fmtMoeda(aberto)}</div><div class="l">Em aberto</div></div>
+    <div class="stat b"><div class="n">${fmtMoeda(pago)}</div><div class="l">Já pago</div></div>
+  </div>
+  <div class="section-title">Detalhamento</div>
+  ${cs.length ? `<div class="list">${cs.map(c => {
+    const s = acharSolic(c.solicitacaoId);
+    return `<div class="li"><div class="li-head">
+      <div><h4>${esc(TIPO_COB[c.tipo] || c.tipo)} — ${fmtMoeda(c.valor)}</h4>
+        <div class="small muted">${esc(c.descricao)}${s ? ' · evento ' + esc(s.nomeEvento) : ''}</div></div>
+      ${c.status === 'pago' ? '<span class="badge b-ok">✔ Pago</span>' : '<span class="badge b-warn">⏳ Em aberto</span>'}
+    </div>
+    <div class="li-meta"><span>Criada em <b>${fmtData(new Date(c.criadoEm).toISOString())}</b></span>
+      ${c.pagoEm ? `<span>Paga em <b>${fmtData(new Date(c.pagoEm).toISOString())}</b></span>` : ''}
+      ${c.obsPagamento ? `<span>${esc(c.obsPagamento)}</span>` : ''}</div>
+    </div>`;
+  }).join('')}</div>` : vazio('Você não tem cobranças registradas.', '💰')}
+  ${aberto > 0 ? `<div class="card card-pad" style="margin-top:16px;border-left:4px solid var(--accent)">
+    <b>Como pagar</b>
+    <p class="small muted" style="margin:6px 0 10px">Combine o pagamento diretamente com a gerência do gemach. Após o recebimento, a cobrança é marcada como paga no sistema.</p>
+    <div class="btn-row">
+      ${DB.config.contatoEmail ? `<a class="btn ghost sm" href="mailto:${esc(DB.config.contatoEmail)}?subject=${encodeURIComponent('Pagamento — ' + DB.config.nomeGemach)}">✉️ Enviar e-mail</a>` : ''}
+      ${DB.config.contatoTelefone ? `<a class="btn ghost sm" href="tel:${esc(DB.config.contatoTelefone.replace(/[^0-9+]/g, ''))}">📞 Ligar</a>` : ''}
+    </div></div>` : ''}`;
+}
+
+function viewPerfil() {
+  const u = usuariaAtual();
+  return `${cabecalho('Meu perfil', 'Seus dados de cadastro')}
+  <form class="card card-pad" style="max-width:560px" onsubmit="return salvarPerfil(event)">
+    <div class="field"><label>Nome completo</label><input type="text" name="nome" required value="${esc(u.nome)}"></div>
+    <div class="field"><label>E-mail</label><input type="email" value="${esc(u.email)}" disabled>
+      <div class="hint">O e-mail é usado para entrar no sistema e não pode ser alterado aqui.</div></div>
+    <div class="field"><label>Telefone</label><input type="tel" name="telefone" value="${esc(u.telefone || '')}" placeholder="(11) 99999-0000"></div>
+    <div class="field"><label>Nova senha (opcional)</label><input type="password" name="senha" minlength="6" placeholder="Deixe em branco para manter a atual"></div>
+    <div class="btn-row"><button class="btn" type="submit">💾 Salvar</button>
+      <button class="btn ghost" type="button" onclick="sair()">Sair da conta</button></div>
+  </form>`;
+}
+async function salvarPerfil(ev) {
+  ev.preventDefault();
+  const f = ev.target, u = usuariaAtual();
+  u.nome = f.nome.value.trim();
+  u.telefone = f.telefone.value.trim();
+  if (f.senha.value) { u.sal = uid('sal'); u.senhaHash = await hashSenha(f.senha.value, u.sal); }
+  salvarDB(); render(); toast('Perfil atualizado.', 'ok');
+  return false;
+}
+
+/* =====================================================================
+   Notificações
+   ===================================================================== */
+const IC_NOTIF = { aprovado: '✔', rejeitado: '✖', lembrete: '⏰', atraso: '⚠️', cobranca: '💰', pago: '🧾', devolvido: '📦', info: '🔔' };
+function viewNotificacoes() {
+  const ns = minhasNotificacoes();
+  return `${cabecalho('Notificações', ns.length + ' mensagem(ns)',
+    ns.some(n => !n.lida) ? `<button class="btn ghost" onclick="marcarTodasLidas()">Marcar todas como lidas</button>` : '')}
+  ${ns.length ? `<div class="list">${ns.map(n => `
+    <div class="notif ${n.lida ? '' : 'un'}" onclick="marcarLida('${n.id}')">
+      <span class="ic">${IC_NOTIF[n.tipo] || '🔔'}</span>
+      <div><h5>${esc(n.titulo)}</h5><p>${esc(n.mensagem)}</p><time>${fmtDataHora(n.criadoEm)}</time></div>
+    </div>`).join('')}</div>` : vazio('Nenhuma notificação por enquanto.', '🔔')}`;
+}
+function marcarLida(id) {
+  const n = DB.notificacoes.find(x => x.id === id);
+  if (n && !n.lida) { n.lida = true; salvarDB(); render(); }
+}
+function marcarTodasLidas() {
+  minhasNotificacoes().forEach(n => n.lida = true);
+  salvarDB(); render();
+}
+
+/* =====================================================================
+   Modais
+   ===================================================================== */
+function modal(titulo, corpoHTML, botoes) {
+  $('#modal-root').innerHTML = `
+  <div class="overlay" onclick="if(event.target===this)fecharModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>${esc(titulo)}</h3><button class="x" onclick="fecharModal()">×</button></div>
+      <div class="modal-body">${corpoHTML}</div>
+      <div class="modal-foot">${(botoes || []).map(([rot, cls, fn]) => `<button class="btn ${cls}" onclick="${fn}">${rot}</button>`).join('')}</div>
+    </div>
+  </div>`;
+}
+function fecharModal() { $('#modal-root').innerHTML = ''; }
+let _confirmarFn = null;
+function confirmar(titulo, htmlMsg, fn) {
+  _confirmarFn = fn;
+  modal(titulo, `<p>${htmlMsg}</p>`, [['Cancelar', 'ghost', 'fecharModal()'], ['Confirmar', '', 'executarConfirmacao()']]);
+}
+function executarConfirmacao() { const fn = _confirmarFn; _confirmarFn = null; fecharModal(); if (fn) fn(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+
+/* =====================================================================
+   Inicialização
+   ===================================================================== */
+(async function iniciar() {
+  carregarDB();
+  await semear();
+  if (DB.sessao && !usuariaAtual()) DB.sessao = null;
+  if (DB.sessao) { gerarLembretes(); salvarDB(); }
+  S.view = DB.sessao ? (ehGerente() ? 'painel' : 'inicio') : 'login';
+  render();
+})();
+</script>
+</body>
+</html>
